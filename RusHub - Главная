@@ -1,0 +1,1207 @@
+// ============================================================
+// RUSHUB - ПОЛНАЯ ГЕНЕРАЦИЯ СТРАНИЦЫ НА JAVASCRIPT (ТОЛЬКО ПК)
+// ============================================================
+
+(function() {
+    // ============ ДАННЫЕ ПРОЕКТОВ ============
+    const repos = [
+        {
+            title: 'yandex-search-engine',
+            desc: 'Поисковый движок Яндекс. Алгоритмы ранжирования, индексации и машинного обучения для поиска.',
+            language: 'C++',
+            colorClass: 'color-cpp',
+            date: 'Обновлено 1 час назад',
+            fileName: 'search-engine.cpp',
+            code: `#include <iostream>
+#include <vector>
+#include <algorithm>
+
+class YandexSearchEngine {
+public:
+    std::vector<Document> search(const std::string& query) {
+        auto tokens = tokenize(query);
+        auto results = index.find(tokens);
+        return rank(results, tokens);
+    }
+    
+private:
+    InvertedIndex index;
+    RankingModel ranker;
+};`
+        },
+        {
+            title: 'vk-social-network-core',
+            desc: 'Ядро социальной сети ВКонтакте. Обработка миллионов запросов, новостная лента и мессенджер.',
+            language: 'PHP',
+            colorClass: 'color-php',
+            date: 'Обновлено 3 часа назад',
+            fileName: 'vk-core.php',
+            code: `<?php
+
+class VKCore {
+    private $db;
+    private $cache;
+    
+    public function getNewsFeed($userId, $offset = 0) {
+        $cacheKey = "feed:{$userId}:{$offset}";
+        $feed = $this->cache->get($cacheKey);
+        
+        if (!$feed) {
+            $feed = $this->db->query(
+                "SELECT p.* FROM posts p 
+                 JOIN friends f ON p.user_id = f.friend_id 
+                 WHERE f.user_id = ? 
+                 ORDER BY p.created_at DESC 
+                 LIMIT 20 OFFSET ?",
+                [$userId, $offset]
+            );
+            $this->cache->set($cacheKey, $feed, 60);
+        }
+        
+        return $feed;
+    }
+}`
+        },
+        {
+            title: 'max-streaming-service',
+            desc: 'Платформа потокового видео МАХ. Кодирование, транскодирование и доставка контента в реальном времени.',
+            language: 'Go',
+            colorClass: 'color-go',
+            date: 'Обновлено 5 часов назад',
+            fileName: 'max-stream.go',
+            code: `package max
+
+import (
+    "github.com/max-stream/av"
+    "github.com/max-stream/cdn"
+)
+
+type StreamingService struct {
+    transcoder *av.Transcoder
+    cdn        *cdn.DeliveryNetwork
+}
+
+func (s *StreamingService) ProcessStream(input *av.Stream) error {
+    frames := s.transcoder.Transcode(input, av.H264, av.AAC)
+    
+    for _, frame := range frames {
+        if err := s.cdn.Distribute(frame); err != nil {
+            return err
+        }
+    }
+    return nil
+}`
+        },
+        {
+            title: 'ozon-marketplace-backend',
+            desc: 'Бэкенд маркетплейса Ozon. Управление товарами, заказами, логистикой и платежами.',
+            language: 'Java',
+            colorClass: 'color-java',
+            date: 'Обновлено 2 дня назад',
+            fileName: 'ozon-marketplace.java',
+            code: `package ru.ozon.marketplace;
+
+import org.springframework.stereotype.Service;
+import java.util.List;
+
+@Service
+public class OrderService {
+    
+    private final OrderRepository orderRepo;
+    private final PaymentGateway paymentGateway;
+    
+    public Order createOrder(OrderRequest request) {
+        Order order = new Order();
+        order.setItems(request.getItems());
+        order.setDeliveryAddress(request.getAddress());
+        
+        Payment payment = paymentGateway.process(
+            request.getPaymentMethod(),
+            order.getTotalAmount()
+        );
+        
+        order.setPayment(payment);
+        return orderRepo.save(order);
+    }
+}`
+        },
+        {
+            title: 'youtube-recommendations',
+            desc: 'Алгоритм рекомендаций YouTube. Нейросети для персонализации контента.',
+            language: 'Python',
+            colorClass: 'color-python',
+            date: 'Обновлено 8 часов назад',
+            fileName: 'youtube-recs.py',
+            code: `import tensorflow as tf
+from youtube.models import TwoTowerModel
+
+class YouTubeRecommender:
+    def __init__(self, embedding_dim=256):
+        self.model = TwoTowerModel(
+            user_tower=UserNetwork(embedding_dim),
+            item_tower=ItemNetwork(embedding_dim)
+        )
+    
+    def train(self, user_features, item_features, labels):
+        self.model.compile(optimizer='adam', loss='binary_crossentropy')
+        self.model.fit(
+            [user_features, item_features], 
+            labels, 
+            epochs=10, 
+            batch_size=1024
+        )
+    
+    def recommend(self, user_id, top_k=20):
+        user_embedding = self.model.user_tower.predict(user_id)
+        items = self.model.item_tower.get_all_embeddings()
+        scores = tf.matmul(user_embedding, items, transpose_b=True)
+        return tf.nn.top_k(scores, k=top_k).indices`
+        },
+        {
+            title: 'rutube-video-platform',
+            desc: 'Видеоплатформа Rutube. Загрузка, обработка и потоковая передача видео.',
+            language: 'TypeScript',
+            colorClass: 'color-typescript',
+            date: 'Обновлено 1 день назад',
+            fileName: 'rutube-platform.ts',
+            code: `import { VideoProcessor } from './processor';
+import { CDNService } from './cdn';
+
+interface VideoUpload {
+  file: File;
+  metadata: VideoMetadata;
+}
+
+class RutubePlatform {
+  async uploadVideo(upload: VideoUpload): Promise<string> {
+    const processed = await VideoProcessor.process(upload.file, {
+      resolutions: ['720p', '1080p', '4K'],
+      codec: 'h265',
+    });
+    
+    const urls = await CDNService.distribute(processed);
+    
+    return this.saveVideo({
+      ...upload.metadata,
+      urls,
+      duration: processed.duration,
+    });
+  }
+}`
+        },
+        {
+            title: 'kinopoisk-movie-db',
+            desc: 'База данных Кинопоиска. API для поиска фильмов, рейтингов и рекомендаций.',
+            language: 'Kotlin',
+            colorClass: 'color-kotlin',
+            date: 'Обновлено 12 часов назад',
+            fileName: 'kinopoisk-api.kt',
+            code: `package ru.kinopoisk.api
+
+import kotlinx.coroutines.flow.Flow
+
+class MovieService(
+    private val movieRepository: MovieRepository,
+    private val ratingService: RatingService
+) {
+    suspend fun searchMovies(query: String): Flow<Movie> {
+        return movieRepository.search(query)
+            .map { movie ->
+                movie.copy(
+                    rating = ratingService.getRating(movie.id),
+                    similarMovies = movieRepository.getSimilar(movie.id)
+                )
+            }
+    }
+    
+    suspend fun getTop250(): List<Movie> {
+        return movieRepository.getTopRated(250)
+            .sortedByDescending { it.rating }
+    }
+}`
+        },
+        {
+            title: 'gdz-education-platform',
+            desc: 'Образовательная платформа ГДЗ. База готовых домашних заданий с решениями.',
+            language: 'PHP',
+            colorClass: 'color-php',
+            date: 'Обновлено 3 дня назад',
+            fileName: 'gdz-platform.php',
+            code: `<?php
+
+class GDZPlatform {
+    private $db;
+    
+    public function getSolution($subject, $grade, $taskNumber) {
+        $cacheKey = "solution:{$subject}:{$grade}:{$taskNumber}";
+        
+        $solution = $this->cache->remember($cacheKey, 3600, function() use ($subject, $grade, $taskNumber) {
+            return $this->db->query(
+                "SELECT s.*, u.name as author_name 
+                 FROM solutions s 
+                 JOIN users u ON s.author_id = u.id 
+                 WHERE s.subject = ? 
+                 AND s.grade = ? 
+                 AND s.task_number = ? 
+                 AND s.verified = 1 
+                 ORDER BY s.rating DESC 
+                 LIMIT 1",
+                [$subject, $grade, $taskNumber]
+            )->fetch();
+        });
+        
+        return $this->formatSolution($solution);
+    }
+    
+    private function formatSolution($solution) {
+        return [
+            'task' => $solution['task_text'],
+            'solution' => $solution['solution_text'],
+            'author' => $solution['author_name'],
+            'rating' => $solution['rating'],
+            'steps' => json_decode($solution['steps'], true)
+        ];
+    }
+}`
+        },
+        {
+            title: 'uchi-ru-learning-platform',
+            desc: 'Платформа Учи.ру для интерактивного обучения. Адаптивные задания для школьников.',
+            language: 'Python',
+            colorClass: 'color-python',
+            date: 'Обновлено 4 дня назад',
+            fileName: 'uchi-ru-platform.py',
+            code: `from django.db import models
+from uchi_ru.adaptive import AdaptiveEngine
+
+class LearningPlatform:
+    def __init__(self, student):
+        self.student = student
+        self.engine = AdaptiveEngine(student.profile)
+    
+    def generate_task(self, subject, difficulty=None):
+        if not difficulty:
+            difficulty = self.engine.calculate_optimal_difficulty()
+        
+        task = Task.objects.filter(
+            subject=subject,
+            difficulty=difficulty,
+            grade=self.student.grade
+        ).order_by('?').first()
+        
+        if task:
+            self.engine.track_assignment(task)
+            
+        return task
+    
+    def submit_answer(self, task, answer):
+        result = task.check_answer(answer)
+        self.engine.update_model(task, result)
+        
+        if result.is_correct:
+            self.student.add_points(result.points)
+            
+        return result`
+        },
+        {
+            title: 'mailru-cloud-storage',
+            desc: 'Облачное хранилище Mail.ru. Синхронизация файлов и совместная работа.',
+            language: 'Go',
+            colorClass: 'color-go',
+            date: 'Обновлено 6 часов назад',
+            fileName: 'mailru-cloud.go',
+            code: `package mailru
+
+import (
+    "context"
+    "github.com/mailru/cloud/storage"
+)
+
+type CloudService struct {
+    storage  storage.Provider
+    notifier Notifier
+}
+
+func (s *CloudService) SyncFolder(ctx context.Context, userID string) error {
+    files, err := s.storage.ListFiles(ctx, userID)
+    if err != nil {
+        return err
+    }
+    
+    for _, file := range files {
+        if file.NeedsSync {
+            if err := s.storage.SyncFile(ctx, file); err != nil {
+                return err
+            }
+            s.notifier.Notify(userID, "Файл синхронизирован: " + file.Name)
+        }
+    }
+    
+    return nil
+}`
+        },
+        {
+            title: 'mymailru-social-network',
+            desc: 'Социальная сеть Мой Мир от Mail.ru. Новости, фото, музыка и общение.',
+            language: 'JavaScript',
+            colorClass: 'color-javascript',
+            date: 'Обновлено 2 дня назад',
+            fileName: 'mymailru-social.js',
+            code: `import React from 'react';
+import { Feed } from './components/Feed';
+import { MusicPlayer } from './components/MusicPlayer';
+
+class MyWorldApp extends React.Component {
+  state = {
+    user: null,
+    feed: [],
+    music: [],
+  };
+  
+  async componentDidMount() {
+    const user = await this.api.getCurrentUser();
+    const feed = await this.api.getNewsFeed(user.id);
+    const music = await this.api.getMusicRecommendations(user.id);
+    
+    this.setState({ user, feed, music });
+  }
+  
+  render() {
+    return (
+      <div className="my-world">
+        <Feed items={this.state.feed} />
+        <MusicPlayer tracks={this.state.music} />
+      </div>
+    );
+  }
+}`
+        }
+    ];
+
+    // ============ УТИЛИТЫ ============
+    function escapeHTML(str) {
+        return str
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#039;');
+    }
+
+    function createElement(tag, attributes = {}, ...children) {
+        const element = document.createElement(tag);
+        
+        for (const [key, value] of Object.entries(attributes)) {
+            if (key === 'className') {
+                element.className = value;
+            } else if (key === 'innerHTML') {
+                element.innerHTML = value;
+            } else if (key.startsWith('on')) {
+                element.addEventListener(key.slice(2).toLowerCase(), value);
+            } else if (key === 'style' && typeof value === 'object') {
+                Object.assign(element.style, value);
+            } else {
+                element.setAttribute(key, value);
+            }
+        }
+        
+        for (const child of children) {
+            if (typeof child === 'string') {
+                element.appendChild(document.createTextNode(child));
+            } else if (child instanceof Node) {
+                element.appendChild(child);
+            }
+        }
+        
+        return element;
+    }
+
+    // ============ CSS СТИЛИ ============
+    function injectStyles() {
+        const styles = `
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+
+            :root {
+                --bg-primary: #0d1117;
+                --bg-secondary: #161b22;
+                --bg-tertiary: #21262d;
+                --bg-card: #161b22;
+                --border-color: #30363d;
+                --text-primary: #e6edf3;
+                --text-secondary: #8b949e;
+                --text-link: #58a6ff;
+                --accent-blue: #58a6ff;
+                --accent-red: #f85149;
+                --shadow-sm: 0 1px 0 rgba(0,0,0,0.3);
+                --shadow-hover: 0 8px 24px rgba(0,0,0,0.6);
+                --radius-card: 6px;
+                --radius-btn: 6px;
+                --radius-full: 24px;
+                --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+                --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+            }
+
+            html, body {
+                width: 100%;
+                min-width: 1200px;
+                overflow-x: auto;
+            }
+
+            body {
+                font-family: var(--font-sans);
+                background-color: var(--bg-primary);
+                color: var(--text-primary);
+                line-height: 1.5;
+                min-height: 100vh;
+                display: flex;
+                flex-direction: column;
+                font-size: 14px;
+                position: relative;
+                cursor: none;
+            }
+
+            * {
+                cursor: none !important;
+            }
+
+            .cursor-circle {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 28px;
+                height: 28px;
+                background: rgba(88, 166, 255, 0.25);
+                backdrop-filter: blur(6px);
+                -webkit-backdrop-filter: blur(6px);
+                border: 2px solid rgba(88, 166, 255, 0.7);
+                border-radius: 50%;
+                pointer-events: none;
+                z-index: 99999;
+                transform: translate(-50%, -50%);
+                transition: width 0.15s ease, height 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+                box-shadow: 0 0 30px rgba(88, 166, 255, 0.4), 0 0 60px rgba(88, 166, 255, 0.2);
+                will-change: left, top, width, height;
+            }
+
+            body.cursor-hover .cursor-circle {
+                width: 16px;
+                height: 16px;
+                background: rgba(88, 166, 255, 0.8);
+                border-color: #58a6ff;
+                box-shadow: 0 0 20px rgba(88, 166, 255, 0.8), 0 0 40px rgba(88, 166, 255, 0.4);
+            }
+
+            .header {
+                background: var(--bg-secondary);
+                border-bottom: 1px solid var(--border-color);
+                padding: 0 32px;
+                height: 64px;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                box-shadow: var(--shadow-sm);
+                position: sticky;
+                top: 0;
+                z-index: 100;
+                gap: 24px;
+                min-width: 1200px;
+            }
+
+            .header-left {
+                display: flex;
+                align-items: center;
+                gap: 24px;
+            }
+
+            .logo-link {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                text-decoration: none;
+                font-weight: 700;
+                font-size: 20px;
+                color: var(--text-primary);
+                transition: opacity 0.2s;
+                white-space: nowrap;
+            }
+            .logo-link:hover { opacity: 0.85; }
+
+            .flag-icon {
+                display: flex;
+                height: 24px;
+                width: 36px;
+                border-radius: 3px;
+                overflow: hidden;
+                box-shadow: 0 1px 3px rgba(0,0,0,0.5);
+            }
+            .flag-stripe {
+                flex: 1;
+                height: 100%;
+            }
+            .flag-white { background: #FFFFFF; }
+            .flag-blue { background: #0039A6; }
+            .flag-red { background: #D52B1E; }
+
+            .search-box {
+                display: flex;
+                align-items: center;
+                background: var(--bg-primary);
+                border: 1px solid var(--border-color);
+                border-radius: var(--radius-full);
+                padding: 0 16px;
+                height: 36px;
+                gap: 10px;
+                transition: 0.2s;
+                width: 320px;
+                font-size: 14px;
+            }
+            .search-box:focus-within {
+                background: var(--bg-tertiary);
+                border-color: #58a6ff;
+                box-shadow: 0 0 0 2px rgba(88, 166, 255, 0.2);
+                width: 400px;
+            }
+            .search-box svg { color: var(--text-secondary); flex-shrink: 0; }
+            .search-box input {
+                border: none;
+                background: transparent;
+                outline: none;
+                width: 100%;
+                font-family: var(--font-sans);
+                font-size: 14px;
+                color: var(--text-primary);
+            }
+            .search-box input::placeholder { color: var(--text-secondary); }
+
+            .header-nav {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+            }
+            .header-nav a, .header-nav button {
+                background: none;
+                border: none;
+                color: var(--text-primary);
+                text-decoration: none;
+                padding: 8px 12px;
+                border-radius: 6px;
+                font-size: 15px;
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                transition: background 0.2s;
+                font-family: var(--font-sans);
+                white-space: nowrap;
+            }
+            .header-nav a:hover, .header-nav button:hover {
+                background: var(--bg-tertiary);
+            }
+
+            .notification-btn {
+                position: relative;
+            }
+            .notification-dot {
+                position: absolute;
+                top: 4px;
+                right: 6px;
+                width: 9px;
+                height: 9px;
+                background: var(--accent-red);
+                border-radius: 50%;
+                border: 2px solid var(--bg-secondary);
+            }
+
+            .avatar-menu {
+                position: relative;
+                margin-left: 8px;
+            }
+            .avatar-btn {
+                width: 36px;
+                height: 36px;
+                border-radius: 50%;
+                background: #58a6ff;
+                color: white;
+                border: none;
+                font-weight: 600;
+                font-size: 15px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                transition: box-shadow 0.2s;
+            }
+            .avatar-btn:hover { box-shadow: 0 0 0 4px rgba(88, 166, 255, 0.3); }
+
+            .dropdown {
+                position: absolute;
+                top: 46px;
+                right: 0;
+                background: var(--bg-secondary);
+                border: 1px solid var(--border-color);
+                border-radius: 6px;
+                width: 200px;
+                box-shadow: 0 8px 16px rgba(0,0,0,0.5);
+                display: none;
+                flex-direction: column;
+                padding: 4px 0;
+                z-index: 200;
+                font-size: 15px;
+            }
+            .avatar-menu.active .dropdown { display: flex; }
+            .dropdown a {
+                padding: 10px 20px;
+                text-decoration: none;
+                color: var(--text-primary);
+                display: flex;
+                align-items: center;
+                gap: 10px;
+            }
+            .dropdown a:hover { background: var(--bg-tertiary); color: #58a6ff; }
+
+            .main-content {
+                flex: 1;
+                padding: 32px;
+                max-width: 1400px;
+                margin: 0 auto;
+                width: 100%;
+                min-width: 1200px;
+            }
+
+            .page-header {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                margin-bottom: 32px;
+                gap: 16px;
+            }
+            .page-title {
+                font-size: 24px;
+                font-weight: 600;
+                color: var(--text-primary);
+            }
+
+            .filter-bar {
+                display: flex;
+                gap: 10px;
+            }
+            .filter-btn {
+                background: var(--bg-tertiary);
+                border: 1px solid var(--border-color);
+                padding: 8px 20px;
+                border-radius: 20px;
+                font-size: 14px;
+                font-weight: 500;
+                color: var(--text-primary);
+                transition: 0.2s;
+                font-family: var(--font-sans);
+                white-space: nowrap;
+            }
+            .filter-btn:hover {
+                background: #30363d;
+            }
+            .filter-btn.active {
+                background: #58a6ff;
+                color: #ffffff;
+                border-color: #58a6ff;
+            }
+
+            .repo-grid {
+                display: grid;
+                grid-template-columns: repeat(4, 1fr);
+                gap: 20px;
+            }
+
+            .repo-card {
+                background: var(--bg-card);
+                border: 1px solid var(--border-color);
+                border-radius: var(--radius-card);
+                padding: 24px;
+                display: flex;
+                flex-direction: column;
+                transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+                box-shadow: var(--shadow-sm);
+                position: relative;
+                min-height: 280px;
+            }
+            .repo-card:hover {
+                border-color: #58a6ff;
+                box-shadow: var(--shadow-hover);
+                transform: translateY(-4px);
+                background: #1c2333;
+            }
+
+            .repo-name {
+                font-size: 18px;
+                font-weight: 600;
+                color: var(--text-link);
+                text-decoration: none;
+                margin-bottom: 12px;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                word-break: break-word;
+            }
+            .repo-name:hover { text-decoration: underline; }
+            .repo-name svg { color: var(--text-secondary); flex-shrink: 0; }
+
+            .repo-desc {
+                color: var(--text-secondary);
+                font-size: 14px;
+                margin-bottom: 20px;
+                flex: 1;
+                line-height: 1.6;
+                display: -webkit-box;
+                -webkit-line-clamp: 3;
+                -webkit-box-orient: vertical;
+                overflow: hidden;
+            }
+
+            .repo-meta {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                font-size: 13px;
+                color: var(--text-secondary);
+                margin-bottom: 20px;
+                gap: 12px;
+            }
+
+            .lang-badge {
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+                font-weight: 500;
+                color: var(--text-primary);
+            }
+            .lang-color {
+                width: 14px;
+                height: 14px;
+                border-radius: 50%;
+                display: inline-block;
+            }
+            .color-python { background: #3572A5; box-shadow: 0 0 10px #3572A5; }
+            .color-javascript { background: #f1e05a; box-shadow: 0 0 10px #f1e05a; }
+            .color-go { background: #00ADD8; box-shadow: 0 0 10px #00ADD8; }
+            .color-kotlin { background: #A97BFF; box-shadow: 0 0 10px #A97BFF; }
+            .color-typescript { background: #3178c6; box-shadow: 0 0 10px #3178c6; }
+            .color-php { background: #4F5D95; box-shadow: 0 0 10px #4F5D95; }
+            .color-java { background: #b07219; box-shadow: 0 0 10px #b07219; }
+            .color-cpp { background: #f34b7d; box-shadow: 0 0 10px #f34b7d; }
+
+            .commit-time {
+                display: flex;
+                align-items: center;
+                gap: 6px;
+            }
+
+            .code-toggle {
+                background: var(--bg-tertiary);
+                border: 1px solid var(--border-color);
+                padding: 8px 16px;
+                border-radius: var(--radius-btn);
+                font-size: 13px;
+                font-weight: 500;
+                color: var(--text-primary);
+                transition: background 0.2s;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 8px;
+                font-family: var(--font-sans);
+                width: 100%;
+            }
+            .code-toggle:hover { background: #30363d; }
+
+            .code-block {
+                margin-top: 16px;
+                display: none;
+                background: #0d1117;
+                border-radius: 6px;
+                padding: 16px;
+                overflow-x: auto;
+                font-family: var(--font-mono);
+                font-size: 13px;
+                line-height: 1.7;
+                color: #c9d1d9;
+                border: 1px solid #30363d;
+                position: relative;
+                max-height: 400px;
+                overflow-y: auto;
+            }
+            .repo-card.code-open .code-block { display: block; }
+            .code-block pre { margin: 0; white-space: pre-wrap; word-break: break-word; }
+
+            .code-header {
+                display: flex;
+                justify-content: space-between;
+                color: #8b949e;
+                font-size: 12px;
+                margin-bottom: 10px;
+                border-bottom: 1px solid #21262d;
+                padding-bottom: 8px;
+            }
+
+            .footer {
+                background: var(--bg-secondary);
+                border-top: 1px solid var(--border-color);
+                padding: 24px 32px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                font-size: 14px;
+                color: var(--text-secondary);
+                margin-top: auto;
+                min-width: 1200px;
+            }
+            .footer-links { display: flex; gap: 32px; }
+            .footer-links a { color: var(--text-secondary); text-decoration: none; font-size: 14px; }
+            .footer-links a:hover { color: var(--text-link); text-decoration: underline; }
+
+            ::-webkit-scrollbar {
+                width: 10px;
+                height: 10px;
+            }
+            ::-webkit-scrollbar-track {
+                background: var(--bg-primary);
+            }
+            ::-webkit-scrollbar-thumb {
+                background: var(--bg-tertiary);
+                border-radius: 5px;
+            }
+            ::-webkit-scrollbar-thumb:hover {
+                background: #30363d;
+            }
+        `;
+
+        const styleElement = document.createElement('style');
+        styleElement.textContent = styles;
+        document.head.appendChild(styleElement);
+    }
+
+    // ============ ПОСТРОЕНИЕ СТРАНИЦЫ ============
+    function buildPage() {
+        // Мета-теги
+        const metaCharset = document.createElement('meta');
+        metaCharset.setAttribute('charset', 'UTF-8');
+        document.head.appendChild(metaCharset);
+
+        const metaViewport = document.createElement('meta');
+        metaViewport.setAttribute('name', 'viewport');
+        metaViewport.setAttribute('content', 'width=device-width, initial-scale=1.0');
+        document.head.appendChild(metaViewport);
+
+        const title = document.createElement('title');
+        title.textContent = 'RusHub — Российская альтернатива GitHub';
+        document.head.appendChild(title);
+
+        // Инжектируем стили
+        injectStyles();
+
+        // Создаём курсор
+        const cursor = createElement('div', { className: 'cursor-circle', id: 'cursorCircle' });
+        document.body.appendChild(cursor);
+
+        // Инициализируем курсор
+        initCustomCursor();
+
+        // Строим шапку
+        const header = buildHeader();
+        document.body.appendChild(header);
+
+        // Строим основной контент
+        const main = buildMainContent();
+        document.body.appendChild(main);
+
+        // Строим футер
+        const footer = buildFooter();
+        document.body.appendChild(footer);
+
+        // Инициализируем выпадающее меню
+        initDropdownMenu();
+
+        // Инициализируем фильтры
+        initFilters();
+    }
+
+    // ============ КАСТОМНЫЙ КУРСОР ============
+    function initCustomCursor() {
+        const cursor = document.getElementById('cursorCircle');
+        if (!cursor) return;
+
+        let mouseX = window.innerWidth / 2;
+        let mouseY = window.innerHeight / 2;
+        let currentX = mouseX;
+        let currentY = mouseY;
+
+        document.addEventListener('mousemove', function(e) {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+        });
+
+        const hoverElements = 'a, button, .repo-card, .code-toggle, input, .filter-btn, .avatar-btn, .logo-link, .search-box';
+        
+        document.addEventListener('mouseover', function(e) {
+            const target = e.target.closest(hoverElements);
+            if (target) {
+                document.body.classList.add('cursor-hover');
+            }
+        });
+
+        document.addEventListener('mouseout', function(e) {
+            const target = e.target.closest(hoverElements);
+            if (target) {
+                document.body.classList.remove('cursor-hover');
+            }
+        });
+
+        function animateCursor() {
+            currentX += (mouseX - currentX) * 0.2;
+            currentY += (mouseY - currentY) * 0.2;
+            
+            cursor.style.left = currentX + 'px';
+            cursor.style.top = currentY + 'px';
+            
+            requestAnimationFrame(animateCursor);
+        }
+
+        animateCursor();
+
+        document.addEventListener('mouseleave', function() {
+            cursor.style.opacity = '0';
+        });
+
+        document.addEventListener('mouseenter', function() {
+            cursor.style.opacity = '1';
+        });
+
+        let scrollTimeout;
+        window.addEventListener('scroll', function() {
+            cursor.style.opacity = '0.5';
+            clearTimeout(scrollTimeout);
+            scrollTimeout = setTimeout(function() {
+                cursor.style.opacity = '1';
+            }, 150);
+        });
+    }
+
+    // ============ ШАПКА ============
+    function buildHeader() {
+        const header = createElement('header', { className: 'header' });
+
+        // Левая часть
+        const headerLeft = createElement('div', { className: 'header-left' });
+
+        const logoLink = createElement('a', { className: 'logo-link', href: '#', 'aria-label': 'RusHub' });
+        
+        const flagIcon = createElement('span', { className: 'flag-icon' });
+        const flagWhite = createElement('span', { className: 'flag-stripe flag-white' });
+        const flagBlue = createElement('span', { className: 'flag-stripe flag-blue' });
+        const flagRed = createElement('span', { className: 'flag-stripe flag-red' });
+        flagIcon.appendChild(flagWhite);
+        flagIcon.appendChild(flagBlue);
+        flagIcon.appendChild(flagRed);
+        
+        logoLink.appendChild(flagIcon);
+        logoLink.appendChild(document.createTextNode('RusHub'));
+        headerLeft.appendChild(logoLink);
+
+        // Поиск
+        const searchBox = createElement('div', { className: 'search-box' });
+        searchBox.innerHTML = '<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M10.68 11.74a6 6 0 0 1-7.92-8.98 6 6 0 0 1 8.98 7.92l3.56 3.56a.75.75 0 1 1-1.06 1.06l-3.56-3.56Zm-6.93-1.06a4.5 4.5 0 1 0 6.36-6.36 4.5 4.5 0 0 0-6.36 6.36Z"/></svg>';
+        const searchInput = createElement('input', { type: 'search', placeholder: 'Найти репозиторий…', 'aria-label': 'Поиск' });
+        searchBox.appendChild(searchInput);
+        headerLeft.appendChild(searchBox);
+
+        header.appendChild(headerLeft);
+
+        // Навигация
+        const headerNav = createElement('nav', { className: 'header-nav' });
+        
+        const links = ['🏠 Главная', '📁 Мои проекты', '🔍 Explore'];
+        links.forEach(function(text) {
+            const link = createElement('a', { href: '#' }, text);
+            headerNav.appendChild(link);
+        });
+
+        // Кнопка уведомлений
+        const notifBtn = createElement('button', { className: 'notification-btn', 'aria-label': 'Уведомления' });
+        notifBtn.innerHTML = '<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M8 16a2 2 0 0 0 1.99-1.77h-3.98A2 2 0 0 0 8 16Zm6.38-5.57a.75.75 0 0 1-.63.82H2.25a.75.75 0 0 1-.14-1.49 1.5 1.5 0 0 0 1.13-1.15v-2.5a4.73 4.73 0 0 1 3.25-4.48V1.5a1.5 1.5 0 0 1 3 0v.13a4.73 4.73 0 0 1 3.25 4.48v2.5a1.5 1.5 0 0 0 1.13 1.15.75.75 0 0 1 .5.67Z"/></svg>';
+        const notifDot = createElement('span', { className: 'notification-dot' });
+        notifBtn.appendChild(notifDot);
+        headerNav.appendChild(notifBtn);
+
+        // Меню профиля
+        const avatarMenu = createElement('div', { className: 'avatar-menu', id: 'avatarMenu' });
+        const avatarBtn = createElement('button', { className: 'avatar-btn', id: 'avatarBtn' }, 'АК');
+        
+        const dropdown = createElement('div', { className: 'dropdown', id: 'dropdownMenu' });
+        const dropdownLinks = ['👤 Профиль', '⚙️ Настройки', '🚪 Выйти'];
+        dropdownLinks.forEach(function(text) {
+            const link = createElement('a', { href: '#' }, text);
+            dropdown.appendChild(link);
+        });
+        
+        avatarMenu.appendChild(avatarBtn);
+        avatarMenu.appendChild(dropdown);
+        headerNav.appendChild(avatarMenu);
+
+        header.appendChild(headerNav);
+
+        return header;
+    }
+
+    // ============ ОСНОВНОЙ КОНТЕНТ ============
+    function buildMainContent() {
+        const main = createElement('main', { className: 'main-content' });
+
+        // Заголовок страницы
+        const pageHeader = createElement('div', { className: 'page-header' });
+        const pageTitle = createElement('h1', { className: 'page-title' }, '🔥 Популярные репозитории');
+        pageHeader.appendChild(pageTitle);
+
+        // Фильтры
+        const filterBar = createElement('div', { className: 'filter-bar' });
+        const filters = ['Все', 'Python', 'JavaScript', 'Go', 'Kotlin', 'PHP'];
+        filters.forEach(function(filter, index) {
+            const btn = createElement('button', { 
+                className: 'filter-btn' + (index === 0 ? ' active' : '')
+            }, filter);
+            filterBar.appendChild(btn);
+        });
+        pageHeader.appendChild(filterBar);
+        main.appendChild(pageHeader);
+
+        // Сетка репозиториев
+        const repoGrid = createElement('div', { className: 'repo-grid', id: 'repoGrid' });
+        
+        repos.forEach(function(repo, index) {
+            const card = createElement('article', { 
+                className: 'repo-card',
+                'data-index': index
+            });
+
+            // Название репо
+            const repoName = createElement('a', { className: 'repo-name', href: '#' });
+            repoName.innerHTML = '<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.71 1.71A1 1 0 0 0 4.5 13h4.75a.75.75 0 0 1 0 1.5H4.5A2.5 2.5 0 0 1 2 12V2.5Z"/></svg>';
+            repoName.appendChild(document.createTextNode(' ' + repo.title));
+            card.appendChild(repoName);
+
+            // Описание
+            const desc = createElement('p', { className: 'repo-desc' }, repo.desc);
+            card.appendChild(desc);
+
+            // Мета-информация
+            const meta = createElement('div', { className: 'repo-meta' });
+            
+            const langBadge = createElement('span', { className: 'lang-badge' });
+            const langColor = createElement('span', { className: 'lang-color ' + repo.colorClass });
+            langBadge.appendChild(langColor);
+            langBadge.appendChild(document.createTextNode(' ' + repo.language));
+            meta.appendChild(langBadge);
+
+            const commitTime = createElement('span', { className: 'commit-time' });
+            commitTime.innerHTML = '<svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0Zm0 1.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13Zm.75 3v3.19l2.28 2.28a.75.75 0 0 1-1.06 1.06l-2.5-2.5A.75.75 0 0 1 7.25 8V4.5a.75.75 0 0 1 1.5 0Z"/></svg>';
+            commitTime.appendChild(document.createTextNode(' ' + repo.date));
+            meta.appendChild(commitTime);
+            card.appendChild(meta);
+
+            // Кнопка "Смотреть код"
+            const codeToggle = createElement('button', { 
+                className: 'code-toggle',
+                'data-index': index
+            });
+            codeToggle.innerHTML = '<svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="m11.28 3.22 4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.749.749 0 0 1-1.275-.326.749.749 0 0 1 .215-.734L13.94 8l-3.72-3.72a.749.749 0 0 1 .326-1.275.749.749 0 0 1 .734.215Zm-6.56 0a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042L2.06 8l3.72 3.72a.749.749 0 0 1-.326 1.275.749.749 0 0 1-.734-.215L.47 8.53a.75.75 0 0 1 0-1.06Z"/></svg> Смотреть код';
+            card.appendChild(codeToggle);
+
+            // Блок с кодом
+            const codeBlock = createElement('div', { className: 'code-block' });
+            const codeHeader = createElement('div', { className: 'code-header' });
+            codeHeader.innerHTML = '<span>📄 ' + repo.fileName + '</span><span>RusHub</span>';
+            codeBlock.appendChild(codeHeader);
+            
+            const pre = createElement('pre');
+            const code = createElement('code', {}, escapeHTML(repo.code));
+            pre.appendChild(code);
+            codeBlock.appendChild(pre);
+            card.appendChild(codeBlock);
+
+            repoGrid.appendChild(card);
+        });
+
+        // Обработчик кликов для кнопок "Смотреть код"
+        repoGrid.addEventListener('click', function(e) {
+            const btn = e.target.closest('.code-toggle');
+            if (!btn) return;
+            
+            const card = btn.closest('.repo-card');
+            if (!card) return;
+            
+            card.classList.toggle('code-open');
+            const isOpen = card.classList.contains('code-open');
+            
+            btn.innerHTML = isOpen 
+                ? '<svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="m11.28 3.22 4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.749.749 0 0 1-1.275-.326.749.749 0 0 1 .215-.734L13.94 8l-3.72-3.72a.749.749 0 0 1 .326-1.275.749.749 0 0 1 .734.215Zm-6.56 0a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042L2.06 8l3.72 3.72a.749.749 0 0 1-.326 1.275.749.749 0 0 1-.734-.215L.47 8.53a.75.75 0 0 1 0-1.06Z"/></svg> Скрыть код'
+                : '<svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="m11.28 3.22 4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.749.749 0 0 1-1.275-.326.749.749 0 0 1 .215-.734L13.94 8l-3.72-3.72a.749.749 0 0 1 .326-1.275.749.749 0 0 1 .734.215Zm-6.56 0a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042L2.06 8l3.72 3.72a.749.749 0 0 1-.326 1.275.749.749 0 0 1-.734-.215L.47 8.53a.75.75 0 0 1 0-1.06Z"/></svg> Смотреть код';
+        });
+
+        main.appendChild(repoGrid);
+
+        return main;
+    }
+
+    // ============ ФУТЕР ============
+    function buildFooter() {
+        const footer = createElement('footer', { className: 'footer' });
+        
+        const copyright = createElement('span', {}, '© 2024 RusHub. Все права защищены.');
+        footer.appendChild(copyright);
+
+        const footerLinks = createElement('div', { className: 'footer-links' });
+        const links = ['Документация', 'API', 'Условия использования', 'Контакты'];
+        links.forEach(function(text) {
+            const link = createElement('a', { href: '#' }, text);
+            footerLinks.appendChild(link);
+        });
+        footer.appendChild(footerLinks);
+
+        return footer;
+    }
+
+    // ============ ВЫПАДАЮЩЕЕ МЕНЮ ============
+    function initDropdownMenu() {
+        const avatarMenu = document.getElementById('avatarMenu');
+        const avatarBtn = document.getElementById('avatarBtn');
+        
+        if (avatarMenu && avatarBtn) {
+            avatarBtn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                avatarMenu.classList.toggle('active');
+            });
+            
+            document.addEventListener('click', function(e) {
+                if (!avatarMenu.contains(e.target)) {
+                    avatarMenu.classList.remove('active');
+                }
+            });
+        }
+    }
+
+    // ============ ФИЛЬТРЫ ============
+    function initFilters() {
+        document.querySelectorAll('.filter-btn').forEach(function(btn) {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.filter-btn').forEach(function(b) {
+                    b.classList.remove('active');
+                });
+                this.classList.add('active');
+            });
+        });
+    }
+
+    // ============ ЗАПУСК ПОСТРОЕНИЯ СТРАНИЦЫ ============
+    buildPage();
+
+})();
